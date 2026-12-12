@@ -48,6 +48,11 @@ public class SetVariableTests {
 
     private static final String WORKFLOW_NAME = "set_variable_test";
 
+    // The E2E suite starts 2,000 workflows at once. Under CI load a single
+    // executeWorkflow call can take noticeably longer than 10 seconds even
+    // when it succeeds, so keep the per-request deadline realistic.
+    private static final int EXECUTE_TIMEOUT_SECONDS = 30;
+
     @BeforeAll
     public static void init() {
         workflowClient = ApiUtil.WORKFLOW_CLIENT;
@@ -94,7 +99,9 @@ public class SetVariableTests {
                                     var cf =
                                             workflowClient.executeWorkflow(
                                                     startWorkflowRequest, null);
-                                    var wf = cf.orTimeout(10, TimeUnit.SECONDS).join();
+                                    var wf =
+                                            cf.orTimeout(EXECUTE_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+                                                    .join();
                                     expectedValues.put(wf.getWorkflowId(), uuid);
                                     if ((loopCounter + 1) % LOG_EVERY_N == 0) {
                                         log.info("Started {} workflows", loopCounter + 1);
@@ -111,6 +118,9 @@ public class SetVariableTests {
 
         CompletableFuture.allOf(futureRuns.toArray(new CompletableFuture[futureRuns.size()]))
                 .join();
+        // All tasks have already been submitted; release the pool for the
+        // remaining E2E tests instead of leaving 20 threads behind.
+        es.shutdown();
 
         boolean hasFailures = false;
         var gotResults = 0;
