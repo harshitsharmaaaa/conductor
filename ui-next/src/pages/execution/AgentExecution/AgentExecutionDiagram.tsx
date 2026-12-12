@@ -9,6 +9,7 @@
  *     explicit pixel size so reaflow's useDimensions can measure correctly.
  */
 import { useRef, useCallback, useEffect, useMemo, useState } from "react";
+import { assetPath } from "utils/basePath";
 import { Box, CircularProgress } from "@mui/material";
 import { useDrag, usePinch, useWheel } from "@use-gesture/react";
 import { ZoomControlsButton } from "components/ZoomControlsButton";
@@ -1925,7 +1926,7 @@ export function AgentExecutionDiagram({
         position: "relative",
         cursor: "grab",
         touchAction: "none",
-        backgroundImage: "url('/diagramDotBg.svg')",
+        backgroundImage: `url('${assetPath("/diagramDotBg.svg")}')`,
         backgroundColor: "#fff",
       }}
       onClick={() => onNodeSelect(null, null)}
@@ -1940,7 +1941,7 @@ export function AgentExecutionDiagram({
             alignItems: "center",
             justifyContent: "center",
             backgroundColor: "#fff",
-            backgroundImage: "url('/diagramDotBg.svg')",
+            backgroundImage: `url('${assetPath("/diagramDotBg.svg")}')`,
           }}
         >
           <Box

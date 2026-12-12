@@ -5,6 +5,7 @@ import {
   useState,
   type MouseEvent as ReactMouseEvent,
 } from "react";
+import { assetPath } from "utils/basePath";
 import {
   Box,
   Chip,
@@ -481,7 +482,7 @@ export function AgentRunView({
                 alignItems: "center",
                 justifyContent: "center",
                 backgroundColor: "#fff",
-                backgroundImage: "url('/diagramDotBg.svg')",
+                backgroundImage: `url('${assetPath("/diagramDotBg.svg")}')`,
               }}
             >
               <Box
